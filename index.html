@@ -2,21 +2,24 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+  <link rel="icon" href="icon.png" type="image/x-icon">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HENCORE OS Portable | SHINKOR OS Portable - Официальный сайт</title>
+<title>SOPS - Официальный сайт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
+  --accent: RGB(255,102,0);
+
   --bg:#0a0a0a;
   --bg-2:#111111;
   --panel:#161616;
   --line:#262626;
   --line-soft:#1e1e1e;
-  --txt:#f2f2f2;
-  --txt-dim:#9a9a9a;
-  --txt-faint:#5c5c5c;
-  --white:#ffffff;
+  --txt:RGB(255,102,0);
+  --txt-dim:RGB(255,54,0);
+  --txt-faint:RGB(255,24,0);
+  --white:RGB(255,102,0);
   --radius:16px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -29,20 +32,20 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-::selection{background:#fff;color:#000}
+::selection{background:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));color:#000}
 /* ---------- scrollbar ---------- */
-::-webkit-scrollbar{width:10px}
+
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:#2e2e2e;border-radius:6px}
-::-webkit-scrollbar-thumb:hover{background:#444}
+::-webkit-scrollbar{ width:8px; height:8px; }
+::-webkit-scrollbar-thumb{  background:color-mix(in srgb, var(--accent) 28%, transparent); border-radius:5px ; backdrop-filter: blur(16px); }
+::-webkit-scrollbar-thumb:hover{  background:color-mix(in srgb, var(--accent) 49%, transparent); }
+::-webkit-scrollbar-thumb:active{ background:color-mix(in srgb, var(--accent) 69%, transparent); }
+
 
 /* ---------- noise + grid backdrop ---------- */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,255,255,.07), transparent 60%),
-    repeating-linear-gradient(0deg, transparent 0 79px, rgba(255,255,255,.025) 79px 80px),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.025) 79px 80px);
+   background: radial-gradient(1200px 600px at 20% -10%, #1a2332 0%, var(--bg) 60%);
 }
 main,header,footer{position:relative;z-index:1}
 
@@ -55,8 +58,8 @@ header{
   transition:.3s;
 }
 header.scrolled{
-  background:rgba(10,10,10,.82);
-  backdrop-filter:blur(14px);
+  background:rgba(12,12,12,.42);
+  backdrop-filter:blur(17px);
   -webkit-backdrop-filter:blur(14px);
   border-bottom-color:var(--line-soft);
 }
@@ -68,7 +71,7 @@ header.scrolled{
 .logo-mark{
   width:34px;height:34px;border:1.5px solid var(--txt);border-radius:9px;
   display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;
-  background:linear-gradient(135deg,#fff 0%,#ccc 100%);
+  background:linear-gradient(135deg,color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent)) 0%,#ccc 100%);
   color:#000;
 }
 .logo-name{font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
@@ -90,7 +93,7 @@ nav a:hover{color:var(--white);background:rgba(255,255,255,.06)}
   transition:.25s;white-space:nowrap;
 }
 .btn-light{background:var(--white);color:#000}
-.btn-light:hover{background:#d6d6d6;transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.12)}
+.btn-light:hover{background:var(--txt-dim);transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.12)}
 .btn-ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:#555;background:rgba(255,255,255,.06);transform:translateY(-2px)}
 .btn-nav{padding:9px 18px;font-size:13px}
@@ -113,7 +116,7 @@ nav a:hover{color:var(--white);background:rgba(255,255,255,.06)}
   padding:7px 16px;margin-bottom:28px;
   background:rgba(255,255,255,.03);
 }
-.badge .dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9);animation:pulse 2s infinite}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));box-shadow:0 0 10px rgba(255,255,255,.9);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 h1{
   font-size:clamp(40px,5.4vw,64px);
@@ -122,7 +125,7 @@ h1{
 }
 h1 .outline{
   color:transparent;
-  -webkit-text-stroke:1.5px rgba(255,255,255,.75);
+  -webkit-text-stroke:1.5px var(--txt);
 }
 .hero-lead{
   font-size:18px;color:var(--txt-dim);max-width:520px;margin-bottom:36px;
@@ -139,12 +142,17 @@ h1 .outline{
 /* terminal mock */
 .terminal{
   background:linear-gradient(180deg,#141414,#0d0d0d);
-  border:1px solid var(--line);
+  transition: transform 0.5s ease;
+  border:1px solid var(--line);transform: rotate(4deg);
   border-radius:var(--radius);
   overflow:hidden;
   box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
   font-family:'SF Mono',ui-monospace,Menlo,Consolas,monospace;
   font-size:13px;
+}
+.terminal:hover{transform: rotate(0deg);
+}
+.terminal:active{transform: rotate(-4deg);
 }
 .term-bar{
   display:flex;align-items:center;gap:8px;
@@ -152,13 +160,13 @@ h1 .outline{
   background:rgba(255,255,255,.02);
 }
 .term-dot{width:11px;height:11px;border-radius:50%;border:1px solid #3a3a3a}
-.term-dot.f{background:#fff;border-color:#fff}
+.term-dot.f{background:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));border-color:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent))}
 .term-title{margin-left:auto;margin-right:auto;font-size:11px;color:var(--txt-faint);letter-spacing:.05em}
 .term-body{padding:20px 20px 24px;line-height:1.9;color:#c9c9c9}
-.term-body .p{color:#fff;font-weight:600}
+.term-body .p{color:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));font-weight:600}
 .term-body .dim{color:var(--txt-faint)}
-.term-body .ok{color:#fff}
-.cursor{display:inline-block;width:8px;height:15px;background:#fff;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.term-body .ok{color:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent))}
+.cursor{display:inline-block;width:8px;height:15px;background:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
 /* ---------- sections ---------- */
@@ -203,7 +211,7 @@ h2{
   border-radius:12px;display:grid;place-items:center;margin-bottom:24px;
   background:rgba(255,255,255,.03);
 }
-.feat-icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feat-icon svg{width:22px;height:22px;stroke:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .feat h3{font-size:19px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
 .feat p{color:var(--txt-dim);font-size:14.5px;font-weight:300}
 
@@ -222,7 +230,7 @@ h2{
   border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--txt-dim);
   margin-bottom:20px;
 }
-.dl-card .tag.hot{background:#fff;color:#000;border-color:#fff}
+.dl-card .tag.hot{background:color-mix(in srgb, transparent 22%, var(--accent));color:#000;border-color:color-mix(in srgb, #545454 76%, var(--accent))}
 .dl-card h3{font-size:21px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
 .dl-card .ver{font-family:'SF Mono',ui-monospace,monospace;font-size:13px;color:var(--txt-faint);margin-bottom:22px}
 .dl-card p{color:var(--txt-dim);font-size:14.5px;font-weight:300;margin-bottom:26px;flex:1}
@@ -252,11 +260,11 @@ h2{
 .copied-note{
   display:inline-flex;align-items:center;gap:6px;
   font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.02em;
-  color:#000;background:#fff;border-radius:100px;padding:4px 12px;margin-left:4px;
+  color:#000;background:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));border-radius:100px;padding:4px 12px;margin-left:4px;
   opacity:0;transform:translateY(2px);transition:.3s;pointer-events:none;white-space:nowrap;
 }
 .contact-mail.copied .copied-note{opacity:1;transform:none}
-.contact-mail svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.6}
+.contact-mail svg{width:18px;height:18px;stroke:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent));fill:none;stroke-width:1.6}
 .cq{border-left:1px solid var(--line);padding-left:28px}
 .cq .item{padding:18px 0;border-bottom:1px solid var(--line-soft)}
 .cq .item:last-child{border-bottom:none}
@@ -268,10 +276,10 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
 .foot small{color:var(--txt-faint);font-size:13px;font-weight:300}
 .foot-links{display:flex;gap:22px}
 .foot-links a{color:var(--txt-faint);text-decoration:none;font-size:13px;transition:.2s}
-.foot-links a:hover{color:#fff}
+.foot-links a:hover{color:color-mix(in srgb, color-mix(in srgb, #fff 42%, var(--accent)) 72%, var(--accent))}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(35px); transform: rotate(67deg);transition:opacity .8s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
@@ -304,7 +312,7 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
   <div class="wrap nav">
     <a class="logo" href="#top">
       
-      <div class="logo-name">HENCORE OS<span> Portable</span> | SHINKOR OS <span>Portable</span></div>
+      <div class="logo-name">HENCORE<span> and SHINKOR</span> OS Portable</div>
     </a>
     <nav>
       <ul>
@@ -323,27 +331,27 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="badge reveal"><span class="dot"></span> Официальный сайт проектов SHINKOR OS Portable и HENCORE OS Portable</div>
-        <h1 class="reveal">Операционные системы,<br>которые живут <span class="outline">в браузере</span></h1>
+        <div class="badge reveal"><span class="dot"></span><span> Официальный сайт веб-топов от<span style="color: var(--accent)"> IGOR02022010</span></span></div>
+        <h1 class="reveal">Легковесные веб-топы, без фреймворков, написанные на <span class="outline">HTML5/CSS3/JS</span></h1>
         <p class="hero-lead reveal">
-          <b>HENCORE OS Portable</b> — современная и портативная браузерная ОС ( WebTop ).
-          Запускается в любом современном браузере с любого носителя и работает <b>без подключения к интернету и написанна на HTML5/CSS3/JS и имеет современый интерфейс похожий на Windows 11 а весит около 3МБ и имеет более продвинутое ядро в отличии от SHINKOR OS Portable</b>.
+          <b>HENCORE OS Portable 🍑 </b> — современный и портативный персиковый WebTop.
+          Запускается в любом современном браузере с любого носителя и работает <b>без подключения к интернету и написанна на HTML5/CSS3/JS и имеет современый интерфейс похожий на Windows 11 а весит около 7МБ и имеет более продвинутое ядро в отличии от SHINKOR OS Portable и по всем фронтам обходит SHINKOR OS и в самом вебтопе изначально используется тёмно-оранжевая тема и персики (Рекомендуется, так как HENCORE сделан более качественно чем SHINKOR)</b>.
         </p>
         <p class="hero-lead reveal">
-          <b>SHINKOR OS Portable</b> — современная портативная браузерная ОС ( WebTop ).
-          Запускается в любом современном браузере с любого носителя и работает <b>без подключения к интернету и написанна на HTML5/CSS3/JS и весит в несжатом состоянии 8МБ, но при этой имеет олдскульный интерейс и общирную экосистему и старше чем HENCORE OS Portable</b>.
+          <b>SHINKOR OS Portable 🎞 </b> — современный и портативный ретро WebTop.
+          Запускается в любом современном браузере с любого носителя и работает <b>без подключения к интернету и написанна на HTML5/CSS3/JS и весит в несжатом состоянии 8МБ, но при этой имеет олдскульный интерейс и старше чем HENCORE OS Portable но при этом он менее отлажен и уступает хенкору по размеру, оформлению, оптимизации и т.д</b>.
         </p>
         <div class="hero-actions reveal">
           <a class="btn btn-light" href="#download">Перейти к загрузке</a>
           <a class="btn btn-ghost" href="#features">Ключевые возможности</a>
         </div>
         <div class="hero-stats reveal">
-          <div class="stat"><b>3-8&nbsp;МБ</b><span>установка</span></div>
-          <div class="stat"><b>100%</b><span>локально</span></div>
+          <div class="stat"><b>7-16&nbsp;МБ</b><span>установка</span></div>
+          <div class="stat"><b>93%</b><span>локально</span></div>
           <div class="stat"><b>Любой</b><span>носитель</span></div>
         </div>
       </div>
-      <div class="reveal">
+      <div  class="reveal">
         <div class="terminal">
           <div class="term-bar">
             <div class="term-dot f"></div><div class="term-dot"></div><div class="term-dot"></div>
@@ -371,29 +379,23 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
       <p class="sec-sub reveal">Три принципа, на которых построена система: скорость, кроссплатформенность и контроль над собственными данными.</p>
 
       <div class="feat-grid">
-        <div class="feat reveal">
+        <div style="  transform: rotate(2deg);" class="feat reveal">
           <span class="feat-num">01</span>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10H13L13 2Z"/></svg>
-          </div>
-          <h3>Высокая производительность</h3>
-          <p>Никаких тяжёлых фреймворков — только модульная архитектура и оптимизированный код. Система запускается мгновенно и не расходует ресурсы впустую.</p>
+
+          <h3>⚡ Сильная оптимизация</h3>
+          <p>Никаких тяжёлых фреймворков — только модульная архитектура и оптимизированный код. Система запускается быстро и не сильно расходует ресурсы.</p>
         </div>
-        <div class="feat reveal">
+        <div style="  transform: rotate(2deg);"  class="feat reveal">
           <span class="feat-num">02</span>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 3l4 4M20 3l-4 4"/></svg>
-          </div>
-          <h3>Портативность</h3>
-          <p>Запускается с любого накопителя — флешки, карты памяти или папки на диске — без установки. Все настройки и данные хранятся в браузере, и их можно стереть в любой момент.</p>
+
+          <h3>📀 Портативность</h3>
+          <p>Запускается с любого накопителя — флешки, карты памяти или папки на диске — без зависимости от того какая ОС стоит на ПК, хоть Windows хоть Android, куда захотели установить, туда и устанавливаете. Все настройки и данные хранятся в браузере, и их можно стереть в любой момент.</p>
         </div>
-        <div class="feat reveal">
+        <div style="  transform: rotate(2deg);"  class="feat reveal">
           <span class="feat-num">03</span>
-          <div class="feat-icon">
-            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          </div>
-          <h3>Приватность</h3>
-          <p>Система не синхронизируется с серверами. Можно установить пароль на экран блокировки, а при необходимости — удалить все данные одной кнопкой сброса настроек.</p>
+
+          <h3>🔐 Приватность</h3>
+          <p>Система не синхронизирует ваши персональные данные с серверами. Можно установить пароль на экран блокировки, а при необходимости — удалить все данные одной кнопкой сброса устройства. ( В настройках вебтопа найдите кнопку сброса к заводским настройкам )</p>
         </div>
       </div>
     </div>
@@ -403,27 +405,37 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
   <section id="download">
     <div class="wrap">
       <div class="sec-label reveal">Загрузка</div>
-      <h2 class="reveal">Раздел с исходниками браузерных ОС автора</h2>
-      <p class="sec-sub reveal">Актуальные сборки и исходный код проектов. Обновления выходят регулярно.</p>
+      <h2 class="reveal">Раздел с исходниками веб-топов автора</h2>
+      <p class="sec-sub reveal">Актуальные сборки и исходный код проектов. На данный момент развивается проект HENCORE OS Portable а проект SHINKOR OS Portable заморожен...</p>
 
       <div class="dl-cards">
         <div class="dl-card reveal">
-          <div class="tag hot">Актуальная</div>
-          <h3>HENCORE OS Portable</h3>
-          <div class="ver">Самая свежая сборка 04.11.2026</div>
-          <p>Актуальная версия.</p> 
-          <a class="btn btn-light" href="https://vk.ru/doc858278183_714157380?hash=ncxooDdWs3zrA1UWqQeBFJ1Lf5MrOaMZ4xoIz69almg&dl=VSIzartgQAGAAlNr6DNQXcIt5EXa02HNwJuyJeZCSQw&api=1&no_preview=1" target="_blank">Скачать HENCORE OS</a><br>
-          <a class="btn btn-ghost" href="https://igor02022010.github.io/HENCORE-OS-Portable/" target="_blank">Затестировать онлайн HENCORE OS</a>
+          <div class="tag hot">Актуальная </div>
+          <h3>HENCORE OS Portable 🍑</h3>
+          <div class="ver">Версия 29112026</div>
+          <p> <span style="  padding-right: 11px;">Актуальная версия</span> <span style="color: #121212; font-family: arial black; background: var(--accent); padding:3px 11px; border-radius: 10px">Рекомендуется 🖤</span> </p> 
+          <a class="btn btn-light" href="https://vk.ru/doc858278183_715338369?hash=X1tIp2hGBJ83kTjHkCmW0yaEcigXBMnAkNqhzAxODQ0&dl=j4jIcKkY4VGXjWgp2BW4nRas4o1Kd9EdycM3ZqNboXX&api=1&no_preview=1" target="_blank">Скачать HENCORE OS <span style="background: rgba(0,0,0,0.3); padding: 3px 11px; border-radius:10px; border: 1px solid rgba(0,0,0,0.2)"> .7Z архивом </span></a><br>
+          <a class="btn btn-ghost" href="https://igor02022010.github.io/HENCORE-OS-Portable/" target="_blank">Открыть онлайн порт HENCORE OS</a>
         </div>
         <div class="dl-card reveal">
-          <div class="tag">Последняя</div>
-          <h3>SHINKOR OS Portable v0.1.1</h3>
-          <div class="ver">build 0.1.1 </div>
-          <p>Актуальная версия.</p>
-          <a class="btn btn-light" href="https://clck.ru/3WiHu7" target="_blank">Скачать SHINKOR OS</a>
+          <div class="tag">Актуальная</div>
+          <h3>SHINKOR OS Portable 🎞</h3>
+          <div class="ver">Версия 0.1.1 </div>
+                   <p> <span style="  padding-right: 11px;">Актуальная версия</span> <span style="color: #121212; font-family: arial black; background: var(--accent); padding:3px 11px; border-radius: 10px">Заморожен 💔</span> </p> 
+          <a class="btn btn-light" href="https://clck.ru/3WiHu7" target="_blank">Скачать SHINKOR OS <span style="background: rgba(0,0,0,0.3); padding: 3px 11px; border-radius:10px; border: 1px solid rgba(0,0,0,0.2)"> .7Z архивом</span></a>
         </div>
       </div>
+ <div class="repo-line reveal">
+        <div class="txt">
+          <b>Специальное расширение для HENCORE OS Portable</b>
+                    <span>Специальное расширение для браузера, чтобы HENCORE OS получил полную поддержку приложений ( А именно сайты каторые не желают встраиватся в iframe, а блогадаря этому расширению вы можете почти любой сайт установить как приложение, для этого просто установите данное расширение, затем зайдите в приложение Установщик и установите сайт как приложение вебтопа или посмотрите уже готовые приложение в HStore )</span>
 
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/ignore-x-frame-options/ammjifkhlacaphegobaekhnapdjmeclo" target="_blank">Скачать расширение</a>
+         
+        </div>
+      </div>
       <div class="repo-line reveal">
         <div class="txt">
           <b>Исходный код проекта HENCORE OS Portable</b>
@@ -444,6 +456,7 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
           <a class="btn btn-ghost" href="https://vk.ru/im/channels/-242205961?cmid=1" target="_blank">VK-канал с исходниками</a>
         </div>
       </div>
+     
     </div>
   </section>
 
@@ -452,8 +465,8 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
     <div class="wrap contact-inner">
       <div>
         <div class="sec-label reveal">Контакты</div>
-        <h2 class="reveal">Связаться с автором проекта</h2>
-        <p class="reveal">Нашли ошибку, есть идея или предложение по развитию SHINKOR OS Portable или HENCORE OS Portable? Напишите нам — обратная связь помогает делать систему лучше.</p>
+        <h2 class="reveal">Связаться с автором проектов</h2>
+        <p class="reveal">Нашли ошибку, есть идея или предложение по развитию веб-топа HENCORE OS Portable? Напишите на почту — обратная связь помогает делать систему лучше.</p>
         <a class="contact-mail reveal" id="copyMail" href="#" data-mail="igor98557@yandex.ru" title="Нажмите, чтобы скопировать адрес">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           igor98557@yandex.ru
@@ -472,7 +485,7 @@ footer{border-top:1px solid var(--line-soft);padding:36px 0}
 
 <footer>
   <div class="wrap foot">
-    <small>© 2026 - łĠÖȒ_02022010 - Официальный сайт проекта</small>
+    <small  style="color: var(--white)">© 2026 - <a  style="color: var(--white)" href="https://github.com/IGOR02022010?tab=repositories" target="_blank">łĠÖȒ_02022010</a> - Официальный сайт автора</small>
     <div class="foot-links">
       <a href="#features">Возможности</a>
       <a href="#download">Скачать</a>
